@@ -38,6 +38,7 @@ frontend/content/site.json ──► frontend/scripts/build.js ──► fronten
 npm run build        # generate frontend/dist/
 npm run check        # validate content, CMS config and JS syntax
 npm run verify       # build + validate generated output
+npm test             # build + frontend output tests + backend API tests
 npm run preview      # serves frontend/dist/ on http://localhost:3000
 ```
 
@@ -71,6 +72,7 @@ Photos: upload in the CMS (Media page). Uploaded images are saved to `frontend/a
 | `frontend/src/index.template.html` | HTML layout with placeholders |
 | `frontend/scripts/build.js` | Generator (zero dependencies) |
 | `frontend/scripts/check.js` | Local folder and content health check |
+| `frontend/scripts/test.js` | Frontend output tests |
 | `frontend/admin/` | Decap CMS login page + field config |
 | `frontend/dashboard/` | Bilingual CMS dashboard UI |
 | `frontend/css/styles.css` | Site design / responsive / RTL |
@@ -91,6 +93,7 @@ Photos: upload in the CMS (Media page). Uploaded images are saved to `frontend/a
 | `backend/api/content.js` | `GET` / `PUT /api/content` |
 | `backend/api/health.js` | `GET /api/health` |
 | `backend/api/logout.js` | Clear session cookies |
+| `backend/test.mjs` | Backend API tests with mocked GitHub |
 | `backend/API.md` | Endpoint and environment-variable reference |
 
 ### Root docs
