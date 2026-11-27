@@ -76,7 +76,14 @@ export async function onRequest(context) {
       ? htmlResponse("error", { message: result.error_description || result.error || "Could not get an access token." })
       : htmlResponse("success", { token: result.access_token, provider: "github" });
 
-    res.headers.set("Set-Cookie", `${STATE_COOKIE}=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    res.headers.delete("Set-Cookie");
+    res.headers.append("Set-Cookie", `${STATE_COOKIE}=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    if (result && result.access_token) {
+      res.headers.append(
+        "Set-Cookie",
+        `wt_cms_token=${encodeURIComponent(result.access_token)}; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=604800`
+      );
+    }
     return res;
   } catch (error) {
     const res = htmlResponse("error", { message: error && error.message ? error.message : String(error) });

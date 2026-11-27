@@ -6,11 +6,14 @@ Everything visible on the site is editable from a CMS — no coding needed.
 ## How it works
 
 ```
-content/site.json  ──►  scripts/build.js  ──►  dist/  ──►  Cloudflare Pages
-        ▲                                        ▲
-        │                                        │
-   /admin/ (Decap CMS)                    wakedtech.com
-   edit + Publish = git commit            auto rebuild (~1 min)
+                 ┌──────────── frontend ────────────┐
+content/site.json ──► scripts/build.js ──► dist/ ──► Cloudflare Pages ──► wakedtech.com
+        ▲                                                   ▲
+        │                                                   │
+   admin/ + dashboard/                              functions/api (backend + API)
+   Decap CMS editor / dashboard                     OAuth · /api/content · /api/health
+        │                                                   │
+        └────────── publish = GitHub commit ─────────────────┘
 ```
 
 - `content/site.json` is the **single source of truth** for all text, links, phone/WhatsApp, SEO and section content.
@@ -30,7 +33,7 @@ Or simply open `dist/index.html` after `npm run build` (relative paths are used)
 
 ## Edit content
 
-**Easy way:** go to `https://wakedtech.com/admin/`, log in with GitHub, change anything, click **Publish changes**. Cloudflare rebuilds automatically.
+**Easy way:** go to `https://wakedtech.com/dashboard/` for the overview, then open `https://wakedtech.com/admin/`, log in with GitHub, change anything, click **Publish changes**. Cloudflare rebuilds automatically.
 
 **Offline way:** edit `content/site.json`, then:
 
@@ -54,8 +57,12 @@ Photos: upload in the CMS (Media page). Uploaded images are saved to `assets/upl
 | `src/index.template.html` | HTML layout with placeholders |
 | `scripts/build.js` | Generator (zero dependencies) |
 | `admin/` | Decap CMS login page + field config |
-| `functions/api/` | Cloudflare Pages Functions for GitHub OAuth |
-| `css/styles.css` | Design / responsive / RTL |
+| `dashboard/` | Bilingual CMS dashboard UI |
+| `functions/api/` | Backend routes: OAuth, content API, health, logout |
+| `backend/` | Shared server-side GitHub helpers used by the API |
+| `API.md` | Endpoint and environment-variable reference |
+| `css/styles.css` | Frontend design / responsive / RTL |
+| `css/dashboard.css` | Dashboard styling |
 | `js/main.js` | Language switch, mobile menu, WhatsApp links, scroll effects |
 | `js/content.js` | Generated from site.json for the language switch |
 | `assets/` | Logo, favicon, CMS uploads |

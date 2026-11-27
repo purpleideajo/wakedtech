@@ -75,6 +75,8 @@ Cloudflare Pages project → **Settings** → **Environment variables** → add 
 | --- | --- |
 | `GITHUB_CLIENT_ID` | from the OAuth App |
 | `GITHUB_CLIENT_SECRET` | from the OAuth App |
+| `GITHUB_REPO` | `purpleideajo/wakedtech` — change to `wakedtech/wakedtech` if the repo moves |
+| `GITHUB_BRANCH` | `main` (optional; defaults to `main`) |
 
 ### 3c. CMS repo setting — already done
 
@@ -100,6 +102,8 @@ Only GitHub users with **write access** to the repo can log in to the CMS.
 - All 6 service cards, projects, “why us” points, distributor card
 - 4 process steps, contact labels, footer text, small UI labels
 - Photos uploaded through **Media** go to `assets/uploads/` and are published automatically
+
+The dashboard lives at `https://wakedtech.com/dashboard/`. It uses the backend API (`/api/health`, `/api/content`) documented in `API.md`.
 
 ## 5. What still needs your login / your data
 

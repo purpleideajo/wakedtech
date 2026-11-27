@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>لوحة تحكم واكد تك — Waked Tech Dashboard</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <div class="dash-container dash-header-inner">
+      <a class="dash-brand" href="/">
+        <img src="assets/logo.png" alt="Waked Tech" width="130" height="60" />
+        <span>
+          <strong>واكد تك</strong>
+          <small data-en="Content dashboard">لوحة التحكم</small>
+        </span>
+      </a>
+      <div class="dash-header-actions">
+        <button id="dashLang" type="button" class="dash-btn dash-btn-ghost">EN</button>
+        <a href="/api/logout" class="dash-btn dash-btn-ghost" data-en="Sign out">تسجيل الخروج</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-container">
+    <section class="dash-hero">
+      <p class="dash-eyebrow" data-en="Frontend · Backend · API · CMS">واجهة · خلفية · API · نظام محتوى</p>
+      <h1 data-en="Everything on your website, editable in one place.">كل شيء في موقعك، قابل للتعديل من مكان واحد.</h1>
+      <p data-en="Change text, photos, phone number, hours and SEO without touching code. Every change is saved as a GitHub commit and Cloudflare rebuilds the site automatically.">بدّل النصوص، الصور، رقم الهاتف، ساعات العمل وSEO بدون لمس الكود. كل تعديل يُحفظ كـ Commit على GitHub وCloudflare يعمل rebuild تلقائياً.</p>
+
+      <div class="dash-actions">
+        <a class="dash-btn dash-btn-primary" href="/admin/" data-en="Open content editor">افتح محرّر المحتوى</a>
+        <a class="dash-btn" href="/admin/#/media" data-en="Upload photos">ارفع صور</a>
+        <a class="dash-btn" href="/" data-en="View website">شاهد الموقع</a>
+        <a class="dash-btn" href="/api/health" data-en="API health">فحص الـ API</a>
+      </div>
+    </section>
+
+    <section class="dash-status" id="dashStatus" aria-live="polite">
+      <span class="dash-dot" id="dashDot"></span>
+      <span id="dashStatusText" data-en="Checking API connection…">جارٍ فحص اتصال الـ API…</span>
+    </section>
+
+    <section>
+      <h2 data-en="Edit sections">عدّل الأقسام</h2>
+      <div class="dash-grid">
+        <a class="dash-card" href="/admin/#/edit/website/site">
+          <span class="dash-card-num">01</span>
+          <h3 data-en="SEO & brand">SEO والبراند</h3>
+          <p data-en="Title, description, logo, favicon and social share image.">العنوان، الوصف، اللوغو، الفافكون وصورة المشاركة.</p>
+        </a>
+        <a class="dash-card" href="/admin/#/edit/website/site">
+          <span class="dash-card-num">02</span>
+          <h3 data-en="Hero & menu">الواجهة والقائمة</h3>
+          <p data-en="Headline, buttons, hero photo and navigation labels.">العنوان، الأزرار، صورة الواجهة وتسميات القائمة.</p>
+        </a>
+        <a class="dash-card" href="/admin/#/edit/website/site">
+          <span class="dash-card-num">03</span>
+          <h3 data-en="Services & projects">الخدمات والمشاريع</h3>
+          <p data-en="Add, remove or reorder cards and project examples.">أضف أو احذف أو رتّب البطاقات وأمثلة المشاريع.</p>
+        </a>
+        <a class="dash-card" href="/admin/#/edit/website/site">
+          <span class="dash-card-num">04</span>
+          <h3 data-en="Contact & map">التواصل والخريطة</h3>
+          <p data-en="Phone, WhatsApp, email, hours and exact map link.">الهاتف، واتساب، الإيميل، الساعات ورابط الخريطة الدقيق.</p>
+        </a>
+        <a class="dash-card" href="/admin/#/edit/website/site">
+          <span class="dash-card-num">05</span>
+          <h3 data-en="Footer & labels">الفوتر والنصوص الصغيرة</h3>
+          <p data-en="Quick links, social links, copyright and button text.">روابط سريعة، سوشيال، حقوق النص وأزرار المواقع.</p>
+        </a>
+        <a class="dash-card" href="/admin/#/media">
+          <span class="dash-card-num">06</span>
+          <h3 data-en="Media library">مكتبة الوسائط</h3>
+          <p data-en="Upload real shop and project photos, then paste the path into any field.">ارفع صور حقيقية للمحل والمشاريع، ثم الصق مسارها في أي حقل.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="dash-panel">
+      <div class="dash-panel-head">
+        <h2 data-en="Live content preview">معاينة المحتوى الحيّ</h2>
+        <span class="dash-badge">GET /api/content</span>
+      </div>
+      <pre id="dashOutput">Loading…</pre>
+    </section>
+
+    <footer class="dash-footer">
+      <p data-en="Backend: Cloudflare Pages Functions · Data: GitHub content/site.json · Frontend: static HTML/CSS/JS">الخلفية: Cloudflare Pages Functions · البيانات: GitHub content/site.json · الواجهة: HTML/CSS/JS ثابت</p>
+    </footer>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

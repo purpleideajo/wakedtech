@@ -204,11 +204,20 @@ Sitemap: ${canonical}/sitemap.xml
 
 /admin/*
   Cache-Control: no-store
+
+/dashboard/*
+  Cache-Control: no-store
 `, "utf8");
 
-  for (const dir of ["css", "js", "assets", "admin"]) {
+  for (const dir of ["css", "js", "assets", "admin", "dashboard"]) {
     fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
   }
+
+  // Dashboard uses self-contained paths so it also previews from the built file.
+  const dashOut = path.join(OUT, "dashboard");
+  fs.cpSync(path.join(ROOT, "assets"), path.join(dashOut, "assets"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "css", "dashboard.css"), path.join(dashOut, "dashboard.css"));
+  fs.copyFileSync(path.join(ROOT, "js", "dashboard.js"), path.join(dashOut, "dashboard.js"));
 
   // Runtime content used by main.js (language toggle, SEO meta, WhatsApp text)
   fs.writeFileSync(path.join(OUT, "js", "content.js"),
