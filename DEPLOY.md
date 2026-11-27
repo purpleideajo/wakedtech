@@ -1,11 +1,14 @@
 # Deploy plan — GitHub first, then Cloudflare, then CMS login
 
 This site is ready to deploy. The code is local in `E:\00-2026\opencode\wakedtech`.
-Nothing has been pushed yet because there is **no authenticated GitHub account** in this environment (`gh` is not installed, no GitHub token is set). I did not want to guess your GitHub username.
 
-## 1. What I need from you for GitHub
+**GitHub is done:** the repo is live at <https://github.com/purpleideajo/wakedtech> and the first commit has been pushed. The CMS config already points to `purpleideajo/wakedtech`.
 
-Choose **one**:
+The notes below are kept for reference / future repos. You do not need to create anything.
+
+## 1. What was needed for GitHub (already done)
+
+One of:
 
 **A. Recommended / safest:** create an empty GitHub repo yourself, then send me the URL.
 - Go to <https://github.com/new>
@@ -18,7 +21,7 @@ Choose **one**:
 
 > Please do not send me your GitHub password. A token or an empty repo URL is enough.
 
-Once I have one of those, I will run:
+For this project I ran (with the already-stored GitHub credential for `purpleideajo`):
 
 ```bash
 git init -b main
@@ -73,17 +76,15 @@ Cloudflare Pages project → **Settings** → **Environment variables** → add 
 | `GITHUB_CLIENT_ID` | from the OAuth App |
 | `GITHUB_CLIENT_SECRET` | from the OAuth App |
 
-### 3c. Point the CMS at the real repo
+### 3c. CMS repo setting — already done
 
-In `admin/config.yml`, replace:
+`admin/config.yml` already contains:
 
 ```yaml
-repo: YOUR_GITHUB_USERNAME/wakedtech
+repo: purpleideajo/wakedtech
 ```
 
-with your real owner/repo, commit and push. I will do this as soon as you give me the repo URL.
-
-Then open `https://wakedtech.com/admin/`, click **Login with GitHub**, and edit anything. Publishing a change creates a GitHub commit, and Cloudflare rebuilds automatically in about a minute.
+Open `https://wakedtech.com/admin/`, click **Login with GitHub**, and edit anything. Publishing a change creates a GitHub commit, and Cloudflare rebuilds automatically in about a minute.
 
 Only GitHub users with **write access** to the repo can log in to the CMS.
 
@@ -104,7 +105,7 @@ Only GitHub users with **write access** to the repo can log in to the CMS.
 
 | Item | Why I need you |
 | --- | --- |
-| GitHub repo URL or token | I cannot push without authentication |
+| GitHub OAuth App | Create it and add its client ID/secret to Cloudflare (steps above). Your GitHub login is needed for this one-time setup |
 | Cloudflare account | To connect GitHub, add custom domain and OAuth env vars. If you want me to do it via API, send a Cloudflare API token with `Pages:Edit` and `Zone:DNS:Edit` plus account/zone IDs |
 | Google Business Profile | Needs your Google login. See `GOOGLE-BUSINESS.md` for copy-paste text |
 | Exact opening hours | Currently the site says “call to confirm today’s hours” |

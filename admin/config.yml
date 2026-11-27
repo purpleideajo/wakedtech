@@ -3,7 +3,7 @@
 site_url: https://wakedtech.com
 backend:
   name: github
-  repo: YOUR_GITHUB_USERNAME/wakedtech
+  repo: purpleideajo/wakedtech
   branch: main
   site_domain: https://wakedtech.com
   base_url: https://wakedtech.com

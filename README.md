@@ -66,8 +66,8 @@ Photos: upload in the CMS (Media page). Uploaded images are saved to `assets/upl
 
 ## Before go-live checklist
 
-1. Push to GitHub (see `DEPLOY.md` — needs your repo URL or token).
-2. In `admin/config.yml`, replace `YOUR_GITHUB_USERNAME/wakedtech` with the real owner/repo.
+1. Pushed to GitHub: <https://github.com/purpleideajo/wakedtech>.
+2. `admin/config.yml` already points to `purpleideajo/wakedtech`.
 3. In Cloudflare Pages add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, then connect the custom domains.
 4. Set your real opening hours in the CMS (the site currently says "call to confirm").
 5. Replace `ogImage` with a real 1200×630 photo of the shop/products.
