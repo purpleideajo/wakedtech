@@ -1,6 +1,6 @@
 // Simple status endpoint for the dashboard and uptime checks.
 
-import { jsonResponse, repoFromEnv, branchFromEnv } from "../../backend/github.js";
+import { jsonResponse, repoFromEnv, branchFromEnv } from "../github.js";
 
 export async function onRequest(context) {
   const { env } = context;

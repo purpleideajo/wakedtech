@@ -1,23 +1,23 @@
 # Backend / API reference
 
-The site is a static frontend, but it has a real backend running as **Cloudflare Pages Functions**.
+The site has a static **frontend** and a real **backend** running in the same Cloudflare Pages deploy.
 
 ```
-frontend/   static HTML/CSS/JS built into dist/
-backend/    shared GitHub helpers (ES modules) imported by the functions
-functions/  Cloudflare Pages Functions = backend routes + API
-admin/      Decap CMS editor
-dashboard/  bilingual CMS dashboard
-content/    site.json — the single source of truth
+frontend/     site source, CMS editor, dashboard, build script
+frontend/dist/ generated output deployed to Cloudflare Pages
+backend/      API routes, GitHub helpers and the Pages worker
+backend/api/  one module per endpoint
 ```
+
+The build copies `backend/` into `frontend/dist/backend/` and writes `frontend/dist/_worker.js`, which re-exports `backend/worker.js`. Cloudflare Pages advanced mode routes `/api/*` to the worker and serves all other paths as static assets.
 
 ## Endpoints
 
 | Method | Path | Auth | Purpose |
 | --- | --- | --- | --- |
 | GET | `/api/health` | public | Status, configured repo/branch, OAuth config flag |
-| GET | `/api/content` | GitHub OAuth cookie | Read `content/site.json` from GitHub |
-| PUT | `/api/content` | GitHub OAuth cookie | Update `content/site.json` and create a commit |
+| GET | `/api/content` | GitHub OAuth cookie | Read `frontend/content/site.json` from GitHub |
+| PUT | `/api/content` | GitHub OAuth cookie | Update `frontend/content/site.json` and create a commit |
 | GET | `/api/auth` | public | Start GitHub OAuth for the CMS |
 | GET | `/api/callback` | GitHub | Complete OAuth, set HttpOnly session cookie |
 | GET | `/api/logout` | public | Clear session cookies |
@@ -37,7 +37,7 @@ curl -X PUT https://wakedtech.com/api/content \
   -d '{"message":"Update phone","content":{...full site.json...}}'
 ```
 
-`PUT /api/content` expects the **full** `content/site.json` object under `content`, or as the body itself. It fetches the current `sha` from GitHub automatically, so no manual `sha` is needed.
+`PUT /api/content` expects the **full** `frontend/content/site.json` object under `content`, or as the body itself. It fetches the current `sha` from GitHub automatically, so no manual `sha` is needed.
 
 ## Environment variables
 
@@ -50,11 +50,12 @@ Set in Cloudflare Pages → Settings → Environment variables:
 | `GITHUB_REPO` | recommended | `purpleideajo/wakedtech` |
 | `GITHUB_BRANCH` | optional | `main` |
 
-If you move the repo to `wakedtech/wakedtech`, set `GITHUB_REPO=wakedtech/wakedtech` and update `admin/config.yml` too.
+If you move the repo to `wakedtech/wakedtech`, set `GITHUB_REPO=wakedtech/wakedtech` and update `frontend/admin/config.yml` too.
 
 ## Dashboard
 
 - URL after deploy: `https://wakedtech.com/dashboard/`
+- Source: `frontend/dashboard/`
 - Shows live API status and a summary read from `/api/content`.
 - Links to the Decap editor, media library, live site and logout.
 

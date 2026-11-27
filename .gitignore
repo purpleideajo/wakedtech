@@ -1,7 +1,7 @@
-dist/
+frontend/dist/
 node_modules/
-assets/uploads/*
-!assets/uploads/.gitkeep
+frontend/assets/uploads/*
+!frontend/assets/uploads/.gitkeep
 .env
 .dev.vars
 .wrangler/

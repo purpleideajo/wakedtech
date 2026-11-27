@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /**
  * Local folder health check for Waked Tech.
- * Run: npm run check       (source only)
- *      npm run verify      (build + generated dist check)
+ * Layout: backend/ (API + Cloudflare worker) and frontend/ (site + CMS UI).
+ * Run from project root: npm run check
+ *                       npm run verify   (build + generated output check)
  * Zero dependencies.
  */
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 
-const ROOT = path.resolve(__dirname, "..");
+const PROJECT = path.resolve(__dirname, "../..");
 const checkDist = process.argv.includes("--dist");
 const problems = [];
 
@@ -21,7 +22,7 @@ function fail(message) {
   console.error("  FAIL " + message);
 }
 function abs(rel) {
-  return path.join(ROOT, rel);
+  return path.join(PROJECT, rel);
 }
 function exists(rel) {
   return fs.existsSync(abs(rel));
@@ -49,46 +50,53 @@ function checkSyntax(rel, asModule) {
   }
 }
 
-console.log("Checking local Waked Tech folder...\n");
+console.log("Checking Waked Tech folder layout...\n");
 
 /* ---------- Required files ---------- */
 const required = [
   "package.json",
-  "content/site.json",
-  "src/index.template.html",
-  "scripts/build.js",
-  "admin/index.html",
-  "admin/config.yml",
-  "dashboard/index.html",
-  "css/styles.css",
-  "css/dashboard.css",
-  "js/main.js",
-  "js/dashboard.js",
-  "backend/github.js",
-  "functions/api/auth.js",
-  "functions/api/callback.js",
-  "functions/api/content.js",
-  "functions/api/health.js",
-  "functions/api/logout.js",
-  "assets/logo.png",
-  "assets/favicon.svg",
-  "API.md",
+  "README.md",
   "DEPLOY.md",
-  "README.md"
+  "frontend/content/site.json",
+  "frontend/src/index.template.html",
+  "frontend/scripts/build.js",
+  "frontend/admin/index.html",
+  "frontend/admin/config.yml",
+  "frontend/dashboard/index.html",
+  "frontend/css/styles.css",
+  "frontend/css/dashboard.css",
+  "frontend/js/main.js",
+  "frontend/js/dashboard.js",
+  "frontend/assets/logo.png",
+  "frontend/assets/favicon.svg",
+  "backend/github.js",
+  "backend/worker.js",
+  "backend/API.md",
+  "backend/api/auth.js",
+  "backend/api/callback.js",
+  "backend/api/content.js",
+  "backend/api/health.js",
+  "backend/api/logout.js"
 ];
 for (const rel of required) {
   if (exists(rel)) ok("file: " + rel);
   else fail("missing file: " + rel);
 }
 
+if (exists("functions")) {
+  fail("old root functions/ folder still exists — all backend code belongs in backend/");
+} else {
+  ok("no root functions/ folder (backend worker is generated into frontend/dist/)");
+}
+
 /* ---------- Content integrity ---------- */
 let site = null;
-if (exists("content/site.json")) {
+if (exists("frontend/content/site.json")) {
   try {
-    site = JSON.parse(read("content/site.json"));
-    ok("content/site.json is valid JSON");
+    site = JSON.parse(read("frontend/content/site.json"));
+    ok("frontend/content/site.json is valid JSON");
   } catch (error) {
-    fail("content/site.json is not valid JSON: " + error.message);
+    fail("frontend/content/site.json is not valid JSON: " + error.message);
   }
 }
 
@@ -144,61 +152,83 @@ if (site) {
 }
 
 /* ---------- CMS config ---------- */
-if (exists("admin/config.yml")) {
-  const config = read("admin/config.yml");
+if (exists("frontend/admin/config.yml")) {
+  const config = read("frontend/admin/config.yml");
   const repoMatch = config.match(/^\s*repo:\s*(\S+)\s*$/m);
   if (!repoMatch) {
-    fail("admin/config.yml has no repo setting");
+    fail("frontend/admin/config.yml has no repo setting");
   } else if (/YOUR_GITHUB_USERNAME|your-user/i.test(repoMatch[1])) {
-    fail("admin/config.yml still has a placeholder repo: " + repoMatch[1]);
+    fail("frontend/admin/config.yml still has a placeholder repo: " + repoMatch[1]);
   } else {
     ok("CMS repo: " + repoMatch[1]);
   }
   if (!/^\s*auth_endpoint:\s*\/api\/auth\s*$/m.test(config)) {
-    fail("admin/config.yml must use auth_endpoint: /api/auth");
+    fail("frontend/admin/config.yml must use auth_endpoint: /api/auth");
   } else {
     ok("CMS auth endpoint: /api/auth");
   }
-  if (!/^\s*path:\s*["']?content\/site\.json["']?\s*$/m.test(config)) {
-    fail("admin/config.yml must edit content/site.json");
+  if (!/^\s*path:\s*["']?frontend\/content\/site\.json["']?\s*$/m.test(config)) {
+    fail("frontend/admin/config.yml must edit frontend/content/site.json");
   } else {
-    ok("CMS edits content/site.json");
+    ok("CMS edits frontend/content/site.json");
+  }
+  if (!/^\s*media_folder:\s*["']?frontend\/assets\/uploads["']?\s*$/m.test(config)) {
+    fail("frontend/admin/config.yml media_folder must be frontend/assets/uploads");
+  } else {
+    ok("CMS uploads to frontend/assets/uploads");
   }
 }
 
 /* ---------- JavaScript syntax ---------- */
-const esmFiles = fs.readdirSync(abs("functions/api"))
-  .filter(function (file) { return file.endsWith(".js"); })
-  .map(function (file) { return "functions/api/" + file; });
-esmFiles.push("backend/github.js");
-
-for (const rel of esmFiles) checkSyntax(rel, true);
-for (const rel of ["scripts/build.js", "js/main.js", "js/dashboard.js"]) checkSyntax(rel, false);
+const backendModules = [
+  "backend/github.js",
+  "backend/worker.js",
+  "backend/api/auth.js",
+  "backend/api/callback.js",
+  "backend/api/content.js",
+  "backend/api/health.js",
+  "backend/api/logout.js"
+];
+for (const rel of backendModules) checkSyntax(rel, true);
+for (const rel of ["frontend/scripts/build.js", "frontend/js/main.js", "frontend/js/dashboard.js"]) {
+  checkSyntax(rel, false);
+}
 
 /* ---------- Generated output (verify only) ---------- */
 if (checkDist) {
   const distFiles = [
-    "dist/index.html",
-    "dist/robots.txt",
-    "dist/sitemap.xml",
-    "dist/site.webmanifest",
-    "dist/_headers",
-    "dist/css/styles.css",
-    "dist/css/dashboard.css",
-    "dist/js/main.js",
-    "dist/js/content.js",
-    "dist/js/dashboard.js",
-    "dist/admin/index.html",
-    "dist/admin/config.yml",
-    "dist/dashboard/index.html",
-    "dist/dashboard/dashboard.css",
-    "dist/dashboard/dashboard.js",
-    "dist/dashboard/assets/logo.png",
-    "dist/assets/logo.png"
+    "frontend/dist/index.html",
+    "frontend/dist/robots.txt",
+    "frontend/dist/sitemap.xml",
+    "frontend/dist/site.webmanifest",
+    "frontend/dist/_headers",
+    "frontend/dist/_worker.js",
+    "frontend/dist/backend/worker.js",
+    "frontend/dist/backend/github.js",
+    "frontend/dist/css/styles.css",
+    "frontend/dist/css/dashboard.css",
+    "frontend/dist/js/main.js",
+    "frontend/dist/js/content.js",
+    "frontend/dist/js/dashboard.js",
+    "frontend/dist/admin/index.html",
+    "frontend/dist/admin/config.yml",
+    "frontend/dist/dashboard/index.html",
+    "frontend/dist/dashboard/dashboard.css",
+    "frontend/dist/dashboard/dashboard.js",
+    "frontend/dist/dashboard/assets/logo.png",
+    "frontend/dist/assets/logo.png"
   ];
   for (const rel of distFiles) {
     if (exists(rel)) ok("build output: " + rel);
     else fail("missing build output: " + rel);
+  }
+  if (exists("frontend/dist/_worker.js")) {
+    const workerEntry = read("frontend/dist/_worker.js");
+    if (!/backend\/worker\.js/.test(workerEntry)) {
+      fail("frontend/dist/_worker.js must re-export ./backend/worker.js");
+    } else {
+      ok("_worker.js points to backend/worker.js");
+    }
   }
 }
 

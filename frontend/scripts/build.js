@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
  * Waked Tech static builder.
- * Reads content/site.json, renders src/index.template.html into dist/,
- * and copies static assets + the CMS admin folder.
+ * Reads frontend/content/site.json, renders frontend/src/index.template.html
+ * into frontend/dist/, copies the frontend assets, and installs the backend
+ * worker from backend/ so Cloudflare has both frontend and API in one deploy.
  * No npm dependencies required.
  */
 const fs = require("fs");
 const path = require("path");
 
-const ROOT = path.resolve(__dirname, "..");
+const PROJECT = path.resolve(__dirname, "../..");
+const ROOT = path.join(PROJECT, "frontend");
+const BACKEND = path.join(PROJECT, "backend");
 const OUT = path.join(ROOT, "dist");
 
 /* ---------- Icons (raw SVG) ---------- */
@@ -213,6 +216,15 @@ Sitemap: ${canonical}/sitemap.xml
     fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
   }
 
+  // Backend lives in backend/. Pages advanced mode reads _worker.js from the
+  // output directory; it re-exports the router from backend/worker.js.
+  fs.cpSync(BACKEND, path.join(OUT, "backend"), { recursive: true });
+  fs.writeFileSync(
+    path.join(OUT, "_worker.js"),
+    'export { default } from "./backend/worker.js";\n',
+    "utf8"
+  );
+
   // Dashboard uses self-contained paths so it also previews from the built file.
   const dashOut = path.join(OUT, "dashboard");
   fs.cpSync(path.join(ROOT, "assets"), path.join(dashOut, "assets"), { recursive: true });
@@ -227,7 +239,8 @@ Sitemap: ${canonical}/sitemap.xml
       whatsappNumber: data.contact.whatsappNumber
     }) + ";\n", "utf8");
 
-  console.log(`Built dist/index.html from content/site.json (${html.length} bytes)`);
+  console.log(`Built frontend/dist/index.html from frontend/content/site.json (${html.length} bytes)`);
+  console.log("Installed backend worker at frontend/dist/_worker.js");
 }
 
 main();

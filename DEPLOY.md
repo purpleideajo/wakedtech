@@ -38,12 +38,12 @@ I set the commit author to the business email (`info@wakedtech.com`) instead of 
 ## 2. Cloudflare Pages (after GitHub push)
 
 1. Cloudflare dashboard → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-2. Pick GitHub → the `wakedtech` repo → **Begin setup**.
+2. Pick GitHub → the `purpleideajo/wakedtech` repo → **Begin setup**.
 3. Build settings:
    - Framework preset: **None**
    - Root directory: `/` (leave empty)
    - Build command: `npm run build`
-   - Build output directory: `dist`
+   - Build output directory: `frontend/dist`
    - Node version: `20` (18+ works)
 4. Click **Save and Deploy**. The first deploy will be `https://wakedtech.pages.dev`.
 5. Go to the Pages project → **Custom domains** → add:
@@ -56,7 +56,7 @@ I set the commit author to the business email (`info@wakedtech.com`) instead of 
 
 ## 3. CMS login (Decap CMS + GitHub OAuth on Cloudflare)
 
-The CMS is already built into `/admin/` and uses a Cloudflare Function for GitHub OAuth (`functions/api/auth.js` and `functions/api/callback.js`).
+The CMS is already built into `/admin/`. All backend code lives in `backend/`; the build puts a Cloudflare Pages worker at `frontend/dist/_worker.js` that serves `/api/auth`, `/api/callback`, `/api/content`, `/api/health` and `/api/logout`, then forwards everything else to the static site.
 
 ### 3a. Create the GitHub OAuth App
 
@@ -80,7 +80,7 @@ Cloudflare Pages project → **Settings** → **Environment variables** → add 
 
 ### 3c. CMS repo setting — already done
 
-`admin/config.yml` already contains:
+`frontend/admin/config.yml` already contains:
 
 ```yaml
 repo: purpleideajo/wakedtech
@@ -101,9 +101,9 @@ Only GitHub users with **write access** to the repo can log in to the CMS.
 - Floating hero badges, scrolling marquee
 - All 6 service cards, projects, “why us” points, distributor card
 - 4 process steps, contact labels, footer text, small UI labels
-- Photos uploaded through **Media** go to `assets/uploads/` and are published automatically
+- Photos uploaded through **Media** go to `frontend/assets/uploads/` and are published to `/assets/uploads/` automatically
 
-The dashboard lives at `https://wakedtech.com/dashboard/`. It uses the backend API (`/api/health`, `/api/content`) documented in `API.md`.
+The dashboard lives at `https://wakedtech.com/dashboard/`. It uses the backend API (`/api/health`, `/api/content`) documented in `backend/API.md`.
 
 ## 5. What still needs your login / your data
 

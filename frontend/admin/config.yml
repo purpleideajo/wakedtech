@@ -9,7 +9,7 @@ backend:
   base_url: https://wakedtech.com
   auth_endpoint: /api/auth
 
-media_folder: assets/uploads
+media_folder: frontend/assets/uploads
 public_folder: /assets/uploads
 
 collections:
@@ -18,7 +18,7 @@ collections:
     files:
       - label: "Edit the whole website"
         name: "site"
-        path: "content/site.json"
+        path: "frontend/content/site.json"
         format: json
         fields:
           - label: "SEO & meta"

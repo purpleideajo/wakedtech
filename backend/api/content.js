@@ -1,6 +1,6 @@
 // REST API for the CMS dashboard: read and update content/site.json on GitHub.
 
-import { tokenFromRequest, getSiteFile, saveSiteFile, jsonResponse } from "../../backend/github.js";
+import { tokenFromRequest, getSiteFile, saveSiteFile, jsonResponse } from "../github.js";
 
 export async function onRequest(context) {
   const { request, env } = context;
