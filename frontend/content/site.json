@@ -45,7 +45,7 @@
     "facebook": "https://www.facebook.com/waked.tech/",
     "instagram": "https://www.instagram.com/waked_tech/",
     "whatsappMessage": {
-      "ar": "مرحبا Waked Tech 👋\nبدي استفسر عن الأسعار والتركيب.",
+      "ar": "مرحباً Waked Tech 👋\nبدي استفسر عن الأسعار والتركيب.",
       "en": "Hi Waked Tech 👋\nI'd like a quote for solar / lighting / electrical supplies."
     }
   },
@@ -109,7 +109,7 @@
     "title": { "ar": "كل ما تحتاجه من الكهرباء والطاقة", "en": "Everything you need for power & light" },
     "text": {
       "ar": "من مصباح واحد إلى نظام شمسي كامل — تجدونه عندنا، مع نصيحة صادقة وسعر واضح.",
-      "en": "From a single lamp to a complete solar system — with honest advice and a clear price."
+      "en": "From a single lamp to a complete solar system — you'll find it here, with honest advice and a clear price."
     }
   },
   "services": [
@@ -297,7 +297,7 @@
       "num": "3",
       "title": { "ar": "منوصّل ومنركّب", "en": "Delivery & installation" },
       "text": {
-        "ar": "استلام من المحل أو توصيل، مع تركيب احترافي عالموقع.",
+        "ar": "استلام من المحل أو توصيل، مع تركيب احترافي بالموقع.",
         "en": "Pickup or delivery, with professional installation on site."
       }
     },

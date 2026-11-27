@@ -104,6 +104,9 @@ function main() {
   }));
 
   const canonical = data.meta.canonical.replace(/\/$/, "");
+  function assetUrl(value) {
+    return canonical + "/" + String(value || "").replace(/^\/+/, "");
+  }
   const q = encodeURIComponent(data.contact.mapQuery);
   const waText = encodeURIComponent(data.contact.whatsappMessage.en);
 
@@ -117,8 +120,8 @@ function main() {
     url: canonical + "/",
     telephone: data.contact.phoneIntl,
     email: data.contact.email,
-    image: canonical + data.meta.ogImage,
-    logo: canonical + (data.brand.logo || data.meta.ogImage),
+    image: assetUrl(data.meta.ogImage),
+    logo: assetUrl(data.brand.logo || data.meta.ogImage),
     priceRange: data.seo.priceRange,
     currenciesAccepted: data.seo.currencies,
     address: {
@@ -154,8 +157,8 @@ function main() {
     jsonLd: JSON.stringify(schema, null, 2).replace(/</g, "\\u003c"),
     waUrl: `https://wa.me/${data.contact.whatsappNumber}?text=${waText}`,
     telHref: "+" + data.contact.phoneIntl.replace(/[^0-9]/g, ""),
-    ogImageUrl: canonical + data.meta.ogImage,
-    faviconUrl: canonical + (data.brand.favicon || "assets/favicon.svg"),
+    ogImageUrl: assetUrl(data.meta.ogImage),
+    faviconUrl: assetUrl(data.brand.favicon || "assets/favicon.svg"),
     siteDomain: canonical.replace(/^https?:\/\//, ""),
     mapEmbedUrl: data.contact.mapEmbedUrl || `https://www.google.com/maps?q=${q}&z=14&output=embed`,
     mapSearchUrl: data.contact.mapLinkUrl || `https://www.google.com/maps/search/?api=1&query=${q}`

@@ -31,6 +31,8 @@ check("Arabic is the default language", /<html[^>]*lang="ar"/.test(html));
 check("Arabic title rendered", html.includes("واكد تك"));
 check("English title rendered", html.includes("Waked Tech"));
 check("canonical URL is wakedtech.com", html.includes('rel="canonical" href="https://wakedtech.com/"'));
+check("og:image URL has no double slash", html.includes('property="og:image" content="https://wakedtech.com/assets/logo.png"'));
+check("JSON-LD logo URL is valid", html.includes('"logo": "https://wakedtech.com/assets/logo.png"'));
 check("email is correct", html.includes("info@wakedtech.com"));
 check("phone is correct", html.includes("+961 81 110 210"));
 check("WhatsApp number is correct", (html.match(/wa\.me\/96181110210/g) || []).length >= 3);
@@ -39,6 +41,7 @@ check("Instagram link is correct", html.includes("https://www.instagram.com/wake
 
 const cards = (html.match(/<article class="card[^"]*"/g) || []).length;
 check("6 service cards rendered", cards === 6, String(cards));
+check("services intro copy is correct", html.includes("كل ما تحتاجه من الكهرباء والطاقة") && html.includes("تجدونه عندنا، مع نصيحة صادقة وسعر واضح."));
 
 const steps = (html.match(/class="step-num"/g) || []).length;
 check("4 process steps rendered", steps === 4, String(steps));
