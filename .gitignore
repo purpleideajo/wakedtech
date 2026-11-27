@@ -1,5 +1,12 @@
 dist/
 node_modules/
-preview-mobile.html
+assets/uploads/*
+!assets/uploads/.gitkeep
+.env
+.dev.vars
+.wrangler/
 .DS_Store
+Thumbs.db
+desktop.ini
 *.log
+*.tmp

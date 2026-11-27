@@ -20,12 +20,15 @@ content/site.json ──► scripts/build.js ──► dist/ ──► Cloudflar
 - `src/index.template.html` is the layout (only change this if you want to change the design).
 - `admin/config.yml` defines the CMS fields.
 - `functions/api/` provides GitHub OAuth on Cloudflare Pages so `/admin/` works without Netlify.
-- `scripts/build.js` generates `dist/` and copies `css`, `js`, `assets`, `admin`.
+- `scripts/build.js` generates `dist/` and copies `css`, `js`, `assets`, `admin`, `dashboard`.
+- `scripts/check.js` validates the local folder before deploy.
 
 ## Run locally
 
 ```bash
-npm run build
+npm run build        # generate dist/
+npm run check        # validate content, CMS config and JS syntax
+npm run verify       # build + validate generated output
 npm run preview      # serves dist/ on http://localhost:3000
 ```
 
@@ -56,6 +59,7 @@ Photos: upload in the CMS (Media page). Uploaded images are saved to `assets/upl
 | `content/site.json` | All website content (CMS writes this file) |
 | `src/index.template.html` | HTML layout with placeholders |
 | `scripts/build.js` | Generator (zero dependencies) |
+| `scripts/check.js` | Local folder and content health check |
 | `admin/` | Decap CMS login page + field config |
 | `dashboard/` | Bilingual CMS dashboard UI |
 | `functions/api/` | Backend routes: OAuth, content API, health, logout |
@@ -66,6 +70,7 @@ Photos: upload in the CMS (Media page). Uploaded images are saved to `assets/upl
 | `js/main.js` | Language switch, mobile menu, WhatsApp links, scroll effects |
 | `js/content.js` | Generated from site.json for the language switch |
 | `assets/` | Logo, favicon, CMS uploads |
+| `assets/uploads/` | Photos uploaded from the CMS (tracked folder, generated images ignored until committed by CMS) |
 | `dist/` | Generated site — do not edit, do not commit |
 | `DEPLOY.md` | GitHub + Cloudflare setup, step by step |
 | `GOOGLE-BUSINESS.md` | Google Business Profile copy-paste kit |

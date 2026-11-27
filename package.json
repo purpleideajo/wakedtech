@@ -5,6 +5,8 @@
   "description": "Waked Tech landing page — static site with Decap CMS, hosted on GitHub + Cloudflare Pages",
   "scripts": {
     "build": "node scripts/build.js",
+    "check": "node scripts/check.js",
+    "verify": "npm run build && node scripts/check.js --dist",
     "preview": "npm run build && npx --yes serve dist"
   },
   "engines": {
