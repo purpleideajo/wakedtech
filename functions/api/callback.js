@@ -3,16 +3,15 @@
 const STATE_COOKIE = "decap_oauth_state";
 
 function htmlResponse(status, content) {
+  const payload = JSON.stringify("authorization:github:" + status + ":" + JSON.stringify(content))
+    .replace(/</g, "\\u003c");
   const html = `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Content Manager — Signing in…</title></head>
 <body>
 <script>
   var receiveMessage = function (message) {
-    window.opener.postMessage(
-      'authorization:github:${status}:${JSON.stringify(content)}',
-      message.origin
-    );
+    window.opener.postMessage(${payload}, message.origin);
     window.removeEventListener("message", receiveMessage, false);
   };
   window.addEventListener("message", receiveMessage, false);
