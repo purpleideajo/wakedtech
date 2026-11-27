@@ -1,5 +1,5 @@
 # Decap CMS configuration — Waked Tech
-# After creating your GitHub repo, replace YOUR_GITHUB_USERNAME below.
+# Connected to GitHub repo: purpleideajo/wakedtech
 site_url: https://wakedtech.com
 backend:
   name: github
