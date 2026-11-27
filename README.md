@@ -1,0 +1,75 @@
+# Waked Tech website (GitHub → Cloudflare → CMS)
+
+Bilingual (Arabic / English) landing page for **wakedtech.com**.
+Everything visible on the site is editable from a CMS — no coding needed.
+
+## How it works
+
+```
+content/site.json  ──►  scripts/build.js  ──►  dist/  ──►  Cloudflare Pages
+        ▲                                        ▲
+        │                                        │
+   /admin/ (Decap CMS)                    wakedtech.com
+   edit + Publish = git commit            auto rebuild (~1 min)
+```
+
+- `content/site.json` is the **single source of truth** for all text, links, phone/WhatsApp, SEO and section content.
+- `src/index.template.html` is the layout (only change this if you want to change the design).
+- `admin/config.yml` defines the CMS fields.
+- `functions/api/` provides GitHub OAuth on Cloudflare Pages so `/admin/` works without Netlify.
+- `scripts/build.js` generates `dist/` and copies `css`, `js`, `assets`, `admin`.
+
+## Run locally
+
+```bash
+npm run build
+npm run preview      # serves dist/ on http://localhost:3000
+```
+
+Or simply open `dist/index.html` after `npm run build` (relative paths are used).
+
+## Edit content
+
+**Easy way:** go to `https://wakedtech.com/admin/`, log in with GitHub, change anything, click **Publish changes**. Cloudflare rebuilds automatically.
+
+**Offline way:** edit `content/site.json`, then:
+
+```bash
+npm run build
+```
+
+Both languages are stored together: every text field has `ar` and `en` versions. The EN/AR button on the site switches instantly.
+
+## What you can change in the CMS
+
+SEO title & description, canonical URL, social image path, brand name/logo/favicon/tagline, phone, WhatsApp number + pre-filled message, email, address, opening-hours text, map query or exact map URLs, Facebook/Instagram links, local-business schema data and coordinates, menu labels, hero (title, subtitle, buttons, trust chips, optional photo), floating hero badges, scrolling strip, all six service cards, projects, "why us" points, distributor card, 4 process steps, contact labels, footer text and small UI text.
+
+Photos: upload in the CMS (Media page). Uploaded images are saved to `assets/uploads/` and published automatically. To use a photo, paste its path (for example `assets/uploads/shop-front.jpg`) into the matching field. Leave `hero.image` empty to keep the built-in solar illustration.
+
+## File map
+
+| Path | Purpose |
+| --- | --- |
+| `content/site.json` | All website content (CMS writes this file) |
+| `src/index.template.html` | HTML layout with placeholders |
+| `scripts/build.js` | Generator (zero dependencies) |
+| `admin/` | Decap CMS login page + field config |
+| `functions/api/` | Cloudflare Pages Functions for GitHub OAuth |
+| `css/styles.css` | Design / responsive / RTL |
+| `js/main.js` | Language switch, mobile menu, WhatsApp links, scroll effects |
+| `js/content.js` | Generated from site.json for the language switch |
+| `assets/` | Logo, favicon, CMS uploads |
+| `dist/` | Generated site — do not edit, do not commit |
+| `DEPLOY.md` | GitHub + Cloudflare setup, step by step |
+| `GOOGLE-BUSINESS.md` | Google Business Profile copy-paste kit |
+| `MARKETING.md` | Ready social posts and review request |
+
+## Before go-live checklist
+
+1. Push to GitHub (see `DEPLOY.md` — needs your repo URL or token).
+2. In `admin/config.yml`, replace `YOUR_GITHUB_USERNAME/wakedtech` with the real owner/repo.
+3. In Cloudflare Pages add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, then connect the custom domains.
+4. Set your real opening hours in the CMS (the site currently says "call to confirm").
+5. Replace `ogImage` with a real 1200×630 photo of the shop/products.
+6. Paste the exact Google Maps share link into `contact.mapEmbedUrl` / `contact.mapLinkUrl`.
+7. See `GOOGLE-BUSINESS.md` for the Google listing (needs your Google login).

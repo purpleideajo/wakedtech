@@ -1,0 +1,13 @@
+{
+  "name": "wakedtech-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Waked Tech landing page — static site with Decap CMS, hosted on GitHub + Cloudflare Pages",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "preview": "npm run build && npx --yes serve dist"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

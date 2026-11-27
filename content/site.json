@@ -1,0 +1,342 @@
+{
+  "meta": {
+    "title": {
+      "ar": "واكد تك | كهرباء، إضاءة وطاقة شمسية في كامد اللوز – Waked Tech",
+      "en": "Waked Tech | Solar, Lighting & Electrical – Kamid El Loz, Lebanon"
+    },
+    "description": {
+      "ar": "واكد تك – موزّع معتمد لشركة واكد الكتريك في كامد اللوز، البقاع الغربي. أنظمة طاقة شمسية، إضاءة LED، سخانات مياه، أدوات كهربائية، تركيب وخدمة بعد البيع. اتصل: 81 110 210",
+      "en": "Authorized Waked Electric distributor in Kamid El Loz, West Bekaa. Solar systems, LED lighting, water heaters and electrical supplies — with installation and after-sales support. Call: +961 81 110 210"
+    },
+    "canonical": "https://wakedtech.com/",
+    "ogImage": "/assets/logo.png",
+    "locale": "ar_LB"
+  },
+  "brand": {
+    "name": "Waked Tech",
+    "nameAr": "واكد تك",
+    "logo": "assets/logo.png",
+    "favicon": "assets/favicon.svg",
+    "tagline": {
+      "ar": "كهرباء · طاقة شمسية · إضاءة",
+      "en": "Electrical · Solar · Lighting"
+    }
+  },
+  "contact": {
+    "phone": "81 110 210",
+    "phoneIntl": "+961 81 110 210",
+    "whatsappNumber": "96181110210",
+    "email": "info@wakedtech.com",
+    "address": {
+      "ar": "الطريق العام، كامد اللوز، البقاع الغربي، لبنان",
+      "en": "Main Road, Kamid El Loz, West Bekaa, Lebanon"
+    },
+    "addressShort": {
+      "ar": "الطريق العام، كامد اللوز، البقاع الغربي",
+      "en": "Main Road, Kamid El Loz, West Bekaa"
+    },
+    "hours": {
+      "ar": "اتصل بنا لتأكيد ساعات العمل اليوم",
+      "en": "Call us to confirm today's hours"
+    },
+    "mapQuery": "Kamid El Loz, West Bekaa, Lebanon",
+    "mapEmbedUrl": "",
+    "mapLinkUrl": "",
+    "facebook": "https://www.facebook.com/waked.tech/",
+    "instagram": "https://www.instagram.com/waked_tech/",
+    "whatsappMessage": {
+      "ar": "مرحبا Waked Tech 👋\nبدي استفسر عن الأسعار والتركيب.",
+      "en": "Hi Waked Tech 👋\nI'd like a quote for solar / lighting / electrical supplies."
+    }
+  },
+  "seo": {
+    "schemaType": "HardwareStore",
+    "priceRange": "$$",
+    "currencies": "USD, LBP",
+    "streetAddress": "Main Road",
+    "city": "Kamid El Loz",
+    "region": "West Bekaa",
+    "country": "LB",
+    "latitude": 33.6167,
+    "longitude": 35.8167
+  },
+  "nav": [
+    { "label": { "ar": "خدماتنا", "en": "Services" }, "href": "#services" },
+    { "label": { "ar": "مشاريعنا", "en": "Projects" }, "href": "#projects" },
+    { "label": { "ar": "لماذا نحن", "en": "Why us" }, "href": "#why" },
+    { "label": { "ar": "تواصل معنا", "en": "Contact" }, "href": "#contact" }
+  ],
+  "hero": {
+    "eyebrow": { "ar": "كامد اللوز · البقاع الغربي · لبنان", "en": "Kamid El Loz · West Bekaa · Lebanon" },
+    "title": { "ar": "كهرباء، إضاءة وطاقة شمسية —", "en": "Electricity, lighting & solar —" },
+    "accent": { "ar": "كل شي بمكان واحد.", "en": "all under one roof." },
+    "lead": {
+      "ar": "واكد تك هو موزّعكم المعتمد لشركة واكد الكتريك على الطريق العام في كامد اللوز. ألواح وبطاريات وإنفرترات، إضاءة LED، سخانات مياه، وأدوات كهربائية — مع تركيب احترافي وخدمة بعد البيع.",
+      "en": "Waked Tech is your authorized Waked Electric distributor on the main road of Kamid El Loz. Solar panels, batteries and inverters, LED lighting, water heaters and electrical supplies — with professional installation and after-sales support."
+    },
+    "primaryCta": { "ar": "اطلب عبر واتساب", "en": "Order on WhatsApp" },
+    "secondaryCta": { "ar": "اتصل", "en": "Call" },
+    "image": "",
+    "imageAlt": {
+      "ar": "صورة لمنتجات واكد تك",
+      "en": "Waked Tech products and installation"
+    },
+    "chips": [
+      { "label": { "ar": "موزّع معتمد Waked Electric", "en": "Authorized Waked Electric distributor" } },
+      { "label": { "ar": "تركيب وخدمة بعد البيع", "en": "Installation & after-sales" } },
+      { "label": { "ar": "أسعار واضحة", "en": "Honest, clear pricing" } }
+    ]
+  },
+  "badges": [
+    { "icon": "sun", "label": { "ar": "أنظمة شمسية", "en": "Solar systems" } },
+    { "icon": "bulb", "label": { "ar": "إضاءة LED", "en": "LED lighting" } },
+    { "icon": "check", "label": { "ar": "تركيب احترافي", "en": "Pro installation" } }
+  ],
+  "marquee": [
+    { "label": { "ar": "أنظمة طاقة شمسية", "en": "Solar systems" } },
+    { "label": { "ar": "ألواح وبطاريات", "en": "Panels & batteries" } },
+    { "label": { "ar": "إنفرترات", "en": "Inverters" } },
+    { "label": { "ar": "إضاءة LED", "en": "LED lighting" } },
+    { "label": { "ar": "كشافات وسبوتات", "en": "Floodlights & spotlights" } },
+    { "label": { "ar": "سخانات مياه", "en": "Water heaters" } },
+    { "label": { "ar": "تدفئة ومراوح", "en": "Heating & fans" } },
+    { "label": { "ar": "أدوات كهربائية", "en": "Electrical supplies" } },
+    { "label": { "ar": "فقاسات بيض", "en": "Egg incubators" } },
+    { "label": { "ar": "تنفيذ وتركيب", "en": "Installation" } }
+  ],
+  "servicesIntro": {
+    "eyebrow": { "ar": "خدماتنا", "en": "What we offer" },
+    "title": { "ar": "كل ما تحتاجه من الكهرباء والطاقة", "en": "Everything you need for power & light" },
+    "text": {
+      "ar": "من مصباح واحد إلى نظام شمسي كامل — تجدونه عندنا، مع نصيحة صادقة وسعر واضح.",
+      "en": "From a single lamp to a complete solar system — with honest advice and a clear price."
+    }
+  },
+  "services": [
+    {
+      "icon": "solar",
+      "title": { "ar": "الطاقة الشمسية", "en": "Solar energy systems" },
+      "text": {
+        "ar": "ألواح، إنفرترات، بطاريات، إنارة شوارع شمسية، ومضخات مياه — نظام محسوب على قياس منزلك أو محلك أو مزرعتك.",
+        "en": "Panels, inverters, batteries, solar street lights and water pumps — sized for your home, shop or farm."
+      },
+      "tags": [
+        { "label": { "ar": "ألواح", "en": "Panels" } },
+        { "label": { "ar": "إنفرترات", "en": "Inverters" } },
+        { "label": { "ar": "بطاريات", "en": "Batteries" } }
+      ]
+    },
+    {
+      "icon": "bulb",
+      "title": { "ar": "إضاءة LED", "en": "LED lighting" },
+      "text": {
+        "ar": "إضاءة داخلية وخارجية، كشافات، سبوتات، وإنارة شوارع — توفير بالكهرباء وعمر أطول.",
+        "en": "Indoor and outdoor lighting, spotlights, floodlights and street lights — lower bills, longer life."
+      },
+      "tags": [
+        { "label": { "ar": "كشافات", "en": "Floodlights" } },
+        { "label": { "ar": "سبوتات", "en": "Spotlights" } },
+        { "label": { "ar": "إنارة شوارع", "en": "Street lights" } }
+      ]
+    },
+    {
+      "icon": "water",
+      "title": { "ar": "سخانات المياه", "en": "Water heaters" },
+      "text": { "ar": "سخانات كهربائية وشمسية بكل الأحجام، مع تركيب وضمان.", "en": "Electric and solar water heaters in all sizes, with installation and warranty." },
+      "tags": [
+        { "label": { "ar": "كهربائي", "en": "Electric" } },
+        { "label": { "ar": "شمسي", "en": "Solar" } },
+        { "label": { "ar": "تركيب", "en": "Installation" } }
+      ]
+    },
+    {
+      "icon": "fan",
+      "title": { "ar": "تدفئة وتبريد", "en": "Heating & cooling" },
+      "text": { "ar": "سخانات، مراوح، وملحقات التكييف — جهوزية كاملة لكل فصل.", "en": "Heaters, fans and AC accessories — ready for every season." },
+      "tags": [
+        { "label": { "ar": "سخانات", "en": "Heaters" } },
+        { "label": { "ar": "مراوح", "en": "Fans" } }
+      ]
+    },
+    {
+      "icon": "bolt",
+      "title": { "ar": "أدوات كهربائية", "en": "Electrical supplies" },
+      "text": {
+        "ar": "كابلات، قواطع، مفاتيح، مقابس، وصلات، وكل لوازم التركيب.",
+        "en": "Cables, breakers, switches, sockets, extensions and all installation essentials."
+      },
+      "tags": [
+        { "label": { "ar": "كابلات", "en": "Cables" } },
+        { "label": { "ar": "قواطع", "en": "Breakers" } },
+        { "label": { "ar": "وصلات", "en": "Extensions" } }
+      ]
+    },
+    {
+      "icon": "egg",
+      "title": { "ar": "فقاسات البيض", "en": "Egg incubators" },
+      "text": {
+        "ar": "فقاسات موثوقة للمزارع والمشاريع المنزلية، بأحجام مختلفة.",
+        "en": "Reliable incubators for farms and home projects, in different capacities."
+      },
+      "tags": [
+        { "label": { "ar": "مزارع", "en": "Farms" } },
+        { "label": { "ar": "مشاريع منزلية", "en": "Home projects" } }
+      ]
+    }
+  ],
+  "projectsIntro": {
+    "eyebrow": { "ar": "مشاريعنا", "en": "Projects" },
+    "title": { "ar": "من مصباح واحد… إلى سطح كامل.", "en": "From one lamp… to a full rooftop." },
+    "text": {
+      "ar": "ننفّذ أنظمة الطاقة الشمسية والإضاءة والتمديدات لمنازل، محلات، مزارع، ومؤسسات في كامد اللوز والبقاع الغربي.",
+      "en": "We install solar systems, lighting and electrical work for homes, shops, farms and businesses across Kamid El Loz and West Bekaa."
+    },
+    "cta": { "ar": "احكِ لنا عن مشروعك", "en": "Tell us about your project" }
+  },
+  "projects": [
+    {
+      "num": "01",
+      "title": { "ar": "منازل ومحلات", "en": "Homes & shops" },
+      "text": {
+        "ar": "أنظمة شمسية على السطح، إنارة LED، وسخانات — حلول تناسب استهلاكك وميزانيتك.",
+        "en": "Rooftop solar, LED lighting and water heaters — solutions that fit your consumption and budget."
+      }
+    },
+    {
+      "num": "02",
+      "title": { "ar": "مزارع ومضخات", "en": "Farms & water pumps" },
+      "text": {
+        "ar": "مضخات مياه شمسية وأنظمة ري، بتركيب متين يتحمّل الشمس والغبار.",
+        "en": "Solar water pumping and irrigation systems, built to handle sun and dust."
+      }
+    },
+    {
+      "num": "03",
+      "title": { "ar": "إنارة وتمديدات", "en": "Lighting & wiring" },
+      "text": {
+        "ar": "إنارة شوارع ومحلات، كشافات، وتمديدات كهربائية منفّذة باحتراف.",
+        "en": "Street and shop lighting, floodlights and clean electrical installations done right."
+      }
+    }
+  ],
+  "whyIntro": {
+    "eyebrow": { "ar": "لماذا واكد تك؟", "en": "Why Waked Tech" },
+    "title": {
+      "ar": "خبرة محلية، منتجات أصلية، وخدمة بتطمن.",
+      "en": "Local know-how, genuine products, service you can trust."
+    }
+  },
+  "why": [
+    {
+      "num": "01",
+      "title": { "ar": "موزّع معتمد", "en": "Authorized distributor" },
+      "text": {
+        "ar": "منتجات أصلية من واكد الكتريك مع ضمان — مو بدائل مجهولة المصدر.",
+        "en": "Genuine Waked Electric products with warranty — not unknown substitutes."
+      }
+    },
+    {
+      "num": "02",
+      "title": { "ar": "كل شي بمكان واحد", "en": "Everything in one place" },
+      "text": {
+        "ar": "من الأداة الصغيرة للنظام الشمسي الكامل — بزيارة واحدة.",
+        "en": "From the smallest fitting to a complete solar system — in one visit."
+      }
+    },
+    {
+      "num": "03",
+      "title": { "ar": "نصيحة صادقة", "en": "Honest advice" },
+      "text": {
+        "ar": "منحسبلك احتياجك الفعلي، وما منبيعك أكتر من اللازم.",
+        "en": "We calculate what you actually need, and never sell you more than that."
+      }
+    },
+    {
+      "num": "04",
+      "title": { "ar": "تركيب وخدمة بعد البيع", "en": "Installation & support" },
+      "text": {
+        "ar": "فريق تركيب بيعرف شغله، ومتابعة بعد التركيب.",
+        "en": "A team that knows the work, and follows up after installation."
+      }
+    }
+  ],
+  "trust": {
+    "kicker": { "ar": "موزّع معتمد", "en": "Authorized distributor" },
+    "brand": "Waked Electric",
+    "text": {
+      "ar": "اشتري من موزّع بتقدر ترجعله. كل منتج معه دعم حقيقي، قطع أصلية، وفريق بيوقف ورا التركيب.",
+      "en": "Buy from a distributor you can come back to. Every product comes with real support, spare parts and a team that stands behind the installation."
+    },
+    "points": [
+      { "label": { "ar": "منتجات أصلية مع ضمان", "en": "Genuine products & warranty" } },
+      { "label": { "ar": "حساب دقيق لحجم النظام الشمسي", "en": "Expert sizing for solar systems" } },
+      { "label": { "ar": "توصيل وتركيب", "en": "Delivery & installation" } },
+      { "label": { "ar": "متابعة بعد البيع", "en": "After-sales follow-up" } }
+    ],
+    "cta": { "ar": "احكِ معنا", "en": "Talk to us" }
+  },
+  "stepsIntro": {
+    "eyebrow": { "ar": "كيف منشتغل", "en": "How it works" },
+    "title": { "ar": "بسيطة من أولها لآخرها", "en": "Simple from start to finish" }
+  },
+  "steps": [
+    {
+      "num": "1",
+      "title": { "ar": "احكِ لنا شو بدك", "en": "Tell us what you need" },
+      "text": {
+        "ar": "ابعث صورة أو فاتورة الكهرباء على واتساب، أو مرّ علينا بالمحل.",
+        "en": "Send a photo or your electricity bill on WhatsApp, or visit us at the shop."
+      }
+    },
+    {
+      "num": "2",
+      "title": { "ar": "منعطيك عرض سعر واضح", "en": "Get a clear quote" },
+      "text": { "ar": "منقترح الحجم المناسب والسعر، بدون مفاجآت.", "en": "We recommend the right size and price — no surprises." }
+    },
+    {
+      "num": "3",
+      "title": { "ar": "منوصّل ومنركّب", "en": "Delivery & installation" },
+      "text": {
+        "ar": "استلام من المحل أو توصيل، مع تركيب احترافي عالموقع.",
+        "en": "Pickup or delivery, with professional installation on site."
+      }
+    },
+    {
+      "num": "4",
+      "title": { "ar": "منضل حدك", "en": "We stay with you" },
+      "text": { "ar": "ضمان ومتابعة بعد التركيب.", "en": "Warranty and follow-up after installation." }
+    }
+  ],
+  "contactIntro": {
+    "eyebrow": { "ar": "تواصل معنا", "en": "Contact" },
+    "title": { "ar": "جاهزين نخدمك", "en": "We're ready to help" },
+    "text": {
+      "ar": "اتصل، راسلنا على واتساب، أو مرّ علينا بالمحل على الطريق العام في كامد اللوز.",
+      "en": "Call, message on WhatsApp, or pass by the shop on the main road of Kamid El Loz."
+    }
+  },
+  "contactLabels": {
+    "phone": { "ar": "هاتف وواتساب", "en": "Phone & WhatsApp" },
+    "email": { "ar": "إيميل", "en": "Email" },
+    "address": { "ar": "عنوان المحل", "en": "Shop address" },
+    "hours": { "ar": "ساعات العمل", "en": "Opening hours" },
+    "whatsappButton": { "ar": "راسلنا على واتساب", "en": "Message on WhatsApp" },
+    "callButton": { "ar": "اتصل الآن", "en": "Call now" },
+    "whatsapp": { "ar": "واتساب", "en": "WhatsApp" },
+    "mapLink": { "ar": "افتح في خرائط جوجل", "en": "Open in Google Maps" },
+    "mapTitle": "Waked Tech location map — Kamid El Loz, Lebanon"
+  },
+  "footer": {
+    "intro": {
+      "ar": "موزّع معتمد لشركة واكد الكتريك. نخدم كامد اللوز والبقاع الغربي بحلول الطاقة الشمسية والإضاءة والكهرباء.",
+      "en": "Authorized Waked Electric distributor. Serving Kamid El Loz and West Bekaa with solar, lighting and electrical solutions."
+    },
+    "quickLinks": { "ar": "روابط سريعة", "en": "Quick links" },
+    "contactTitle": { "ar": "تواصل", "en": "Contact" },
+    "follow": { "ar": "تابعنا", "en": "Follow us" },
+    "copyright": { "ar": "جميع الحقوق محفوظة.", "en": "All rights reserved." },
+    "note": { "ar": "موزّع معتمد لشركة واكد الكتريك", "en": "Authorized distributor of Waked Electric" },
+    "skipLink": { "ar": "تخطَّ إلى المحتوى", "en": "Skip to content" },
+    "menuOpen": { "ar": "فتح القائمة", "en": "Open menu" }
+  }
+}

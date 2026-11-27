@@ -1,0 +1,547 @@
+# Decap CMS configuration — Waked Tech
+# After creating your GitHub repo, replace YOUR_GITHUB_USERNAME below.
+site_url: https://wakedtech.com
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/wakedtech
+  branch: main
+  site_domain: https://wakedtech.com
+  base_url: https://wakedtech.com
+  auth_endpoint: /api/auth
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - label: "Website content"
+    name: "website"
+    files:
+      - label: "Edit the whole website"
+        name: "site"
+        path: "content/site.json"
+        format: json
+        fields:
+          - label: "SEO & meta"
+            name: "meta"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Page title"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Description"
+                name: "description"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+              - { label: "Canonical URL", name: "canonical", widget: "string" }
+              - { label: "Social share image (path)", name: "ogImage", widget: "string" }
+              - { label: "Default locale", name: "locale", widget: "string", default: "ar_LB" }
+
+          - label: "Brand"
+            name: "brand"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Name (Latin)", name: "name", widget: "string" }
+              - { label: "Name (Arabic)", name: "nameAr", widget: "string" }
+              - { label: "Logo path (e.g. assets/uploads/logo.png)", name: "logo", widget: "string" }
+              - { label: "Favicon path (e.g. assets/uploads/favicon.svg)", name: "favicon", widget: "string" }
+              - label: "Tagline"
+                name: "tagline"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+
+          - label: "Contact & social"
+            name: "contact"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Phone (display)", name: "phone", widget: "string" }
+              - { label: "Phone (international)", name: "phoneIntl", widget: "string" }
+              - { label: "WhatsApp number (no + or spaces)", name: "whatsappNumber", widget: "string" }
+              - { label: "Email", name: "email", widget: "string" }
+              - label: "Full address"
+                name: "address"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Short address (footer)"
+                name: "addressShort"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Opening hours text"
+                name: "hours"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - { label: "Google Maps search query", name: "mapQuery", widget: "string" }
+              - { label: "Exact map embed URL (optional — overrides search query)", name: "mapEmbedUrl", widget: "string", required: false }
+              - { label: "Exact Google Maps link (optional — overrides search link)", name: "mapLinkUrl", widget: "string", required: false }
+              - { label: "Facebook URL", name: "facebook", widget: "string" }
+              - { label: "Instagram URL", name: "instagram", widget: "string" }
+              - label: "WhatsApp pre-filled message"
+                name: "whatsappMessage"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+
+          - label: "Local SEO (schema)"
+            name: "seo"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Business type (schema.org)", name: "schemaType", widget: "string" }
+              - { label: "Price range", name: "priceRange", widget: "string" }
+              - { label: "Currencies accepted", name: "currencies", widget: "string" }
+              - { label: "Street", name: "streetAddress", widget: "string" }
+              - { label: "City", name: "city", widget: "string" }
+              - { label: "Region", name: "region", widget: "string" }
+              - { label: "Country code", name: "country", widget: "string" }
+              - { label: "Latitude", name: "latitude", widget: "number", value_type: "float" }
+              - { label: "Longitude", name: "longitude", widget: "number", value_type: "float" }
+
+          - label: "Menu links"
+            name: "nav"
+            widget: "list"
+            fields:
+              - label: "Label"
+                name: "label"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - { label: "Link (e.g. #services)", name: "href", widget: "string" }
+
+          - label: "Hero section"
+            name: "hero"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Eyebrow"
+                name: "eyebrow"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Headline (first part)"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Headline (highlighted part)"
+                name: "accent"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Description"
+                name: "lead"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+              - label: "Main button"
+                name: "primaryCta"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Second button"
+                name: "secondaryCta"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - { label: "Hero photo path (optional — leave empty for the built-in solar illustration)", name: "image", widget: "string", required: false }
+              - label: "Hero photo alt text"
+                name: "imageAlt"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Small trust chips"
+                name: "chips"
+                widget: "list"
+                fields:
+                  - label: "Text"
+                    name: "label"
+                    widget: "object"
+                    fields:
+                      - { label: "Arabic", name: "ar", widget: "string" }
+                      - { label: "English", name: "en", widget: "string" }
+
+          - label: "Hero floating badges"
+            name: "badges"
+            widget: "list"
+            fields:
+              - { label: "Icon", name: "icon", widget: "select", options: ["sun", "bulb", "check"] }
+              - label: "Text"
+                name: "label"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+
+          - label: "Scrolling strip"
+            name: "marquee"
+            widget: "list"
+            fields:
+              - label: "Text"
+                name: "label"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+
+          - label: "Services section"
+            name: "servicesIntro"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Eyebrow"
+                name: "eyebrow"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Heading"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Text"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+
+          - label: "Services (cards)"
+            name: "services"
+            widget: "list"
+            fields:
+              - { label: "Icon", name: "icon", widget: "select", options: ["solar", "bulb", "water", "fan", "bolt", "egg"] }
+              - label: "Title"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Description"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+              - label: "Tags"
+                name: "tags"
+                widget: "list"
+                fields:
+                  - label: "Text"
+                    name: "label"
+                    widget: "object"
+                    fields:
+                      - { label: "Arabic", name: "ar", widget: "string" }
+                      - { label: "English", name: "en", widget: "string" }
+
+          - label: "Projects section"
+            name: "projectsIntro"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Eyebrow"
+                name: "eyebrow"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Heading"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Text"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+              - label: "Button"
+                name: "cta"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+
+          - label: "Projects (cards)"
+            name: "projects"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "num", widget: "string" }
+              - label: "Title"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Description"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+
+          - label: "Why us section"
+            name: "whyIntro"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Eyebrow"
+                name: "eyebrow"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Heading"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+
+          - label: "Why us (points)"
+            name: "why"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "num", widget: "string" }
+              - label: "Title"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Description"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+
+          - label: "Distributor card"
+            name: "trust"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Kicker"
+                name: "kicker"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - { label: "Distributor brand name", name: "brand", widget: "string" }
+              - label: "Text"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+              - label: "Bullet points"
+                name: "points"
+                widget: "list"
+                fields:
+                  - label: "Text"
+                    name: "label"
+                    widget: "object"
+                    fields:
+                      - { label: "Arabic", name: "ar", widget: "string" }
+                      - { label: "English", name: "en", widget: "string" }
+              - label: "Button"
+                name: "cta"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+
+          - label: "How it works section"
+            name: "stepsIntro"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Eyebrow"
+                name: "eyebrow"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Heading"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+
+          - label: "How it works (steps)"
+            name: "steps"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "num", widget: "string" }
+              - label: "Title"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Description"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+
+          - label: "Contact section"
+            name: "contactIntro"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Eyebrow"
+                name: "eyebrow"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Heading"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Text"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+
+          - label: "Contact labels & buttons"
+            name: "contactLabels"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Phone label"
+                name: "phone"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Email label"
+                name: "email"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Address label"
+                name: "address"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Hours label"
+                name: "hours"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "WhatsApp button"
+                name: "whatsappButton"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Call button"
+                name: "callButton"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "WhatsApp word"
+                name: "whatsapp"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Map link"
+                name: "mapLink"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - { label: "Map iframe title", name: "mapTitle", widget: "string" }
+
+          - label: "Footer & small text"
+            name: "footer"
+            widget: "object"
+            collapsed: true
+            fields:
+              - label: "Intro text"
+                name: "intro"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "text" }
+                  - { label: "English", name: "en", widget: "text" }
+              - label: "Quick links heading"
+                name: "quickLinks"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Contact heading"
+                name: "contactTitle"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Follow heading"
+                name: "follow"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Copyright text"
+                name: "copyright"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Footer note"
+                name: "note"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Skip link"
+                name: "skipLink"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }
+              - label: "Menu button label"
+                name: "menuOpen"
+                widget: "object"
+                fields:
+                  - { label: "Arabic", name: "ar", widget: "string" }
+                  - { label: "English", name: "en", widget: "string" }

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{meta.title.ar}}</title>
+  <meta name="description" content="{{meta.description.ar}}" />
+  <link rel="canonical" href="{{meta.canonical}}" />
+  <meta name="theme-color" content="#0B1712" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{brand.name}}" />
+  <meta property="og:title" content="{{meta.title.en}}" />
+  <meta property="og:description" content="{{meta.description.en}}" />
+  <meta property="og:url" content="{{meta.canonical}}" />
+  <meta property="og:image" content="{{ogImageUrl}}" />
+  <meta property="og:locale" content="{{meta.locale}}" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="{{brand.favicon}}" type="image/svg+xml" />
+  <link rel="alternate icon" href="assets/logo.jpg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <script type="application/ld+json">{{{jsonLd}}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="{{footer.skipLink.en}}">{{footer.skipLink.ar}}</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="{{brand.name}} – Home">
+        <img src="{{brand.logo}}" alt="{{brand.name}} logo" width="150" height="70" />
+        <span class="brand-text">
+          <strong>{{brand.name}}</strong>
+          <small data-en="{{brand.tagline.en}}">{{brand.tagline.ar}}</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        {{#each nav}}
+        <a href="{{this.href}}" data-en="{{this.label.en}}">{{this.label.ar}}</a>
+        {{/each}}
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+        <a class="btn btn-wa btn-sm header-cta" href="{{waUrl}}" data-wa-link>
+          {{{icons.whatsapp}}}
+          <span data-en="{{contactLabels.whatsapp.en}}">{{contactLabels.whatsapp.ar}}</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="{{footer.menuOpen.ar}}">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-en="{{hero.eyebrow.en}}">{{hero.eyebrow.ar}}</p>
+          <h1><span data-en="{{hero.title.en}}">{{hero.title.ar}}</span> <span class="accent" data-en="{{hero.accent.en}}">{{hero.accent.ar}}</span></h1>
+          <p class="lead" data-en="{{hero.lead.en}}">{{hero.lead.ar}}</p>
+          <div class="hero-cta">
+            <a class="btn btn-wa" href="{{waUrl}}" data-wa-link>
+              {{{icons.whatsapp}}}
+              <span data-en="{{hero.primaryCta.en}}">{{hero.primaryCta.ar}}</span>
+            </a>
+            <a class="btn btn-ghost" href="tel:{{telHref}}">
+              {{{icons.phone}}}
+              <span><span data-en="{{hero.secondaryCta.en}}">{{hero.secondaryCta.ar}}</span> <bdi dir="ltr">{{contact.phone}}</bdi></span>
+            </a>
+          </div>
+          <ul class="trust-chips">
+            {{#each hero.chips}}
+            <li data-en="{{this.label.en}}">{{this.label.ar}}</li>
+            {{/each}}
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card">
+            {{#if hero.image}}
+            <img class="art-img" src="{{hero.image}}" alt="{{hero.imageAlt.ar}}" data-en-alt="{{hero.imageAlt.en}}" />
+            {{/if}}
+            {{#unless hero.image}}
+            <svg class="art-svg" viewBox="0 0 560 500" role="presentation">
+              <defs>
+                <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#11301f" />
+                  <stop offset="1" stop-color="#07130d" />
+                </linearGradient>
+                <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#FFC65C" stop-opacity=".55" />
+                  <stop offset=".55" stop-color="#FFC65C" stop-opacity=".16" />
+                  <stop offset="1" stop-color="#FFC65C" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFE7A8" />
+                  <stop offset="1" stop-color="#F3A21E" />
+                </linearGradient>
+                <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2F9463" />
+                  <stop offset="1" stop-color="#0E3B27" />
+                </linearGradient>
+                <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset=".5" stop-color="#ffffff" stop-opacity=".18" />
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <rect width="560" height="500" rx="34" fill="url(#bgGrad)" />
+              <g stroke="#ffffff" stroke-opacity=".045">
+                <path d="M0 100h560M0 200h560M0 300h560M0 400h560" />
+                <path d="M100 0v500M200 0v500M300 0v500M400 0v500M500 0v500" />
+              </g>
+              <circle cx="420" cy="118" r="150" fill="url(#sunGlow)" />
+              <circle class="sun-core" cx="420" cy="118" r="58" fill="url(#sunGrad)" />
+              <circle cx="420" cy="118" r="78" fill="none" stroke="#F5A623" stroke-opacity=".35" stroke-dasharray="3 9" />
+              <g transform="translate(64 236) rotate(-7)">
+                <rect x="0" y="0" width="118" height="84" rx="7" fill="url(#panelGrad)" stroke="#4CC38A" stroke-opacity=".45" />
+                <rect x="130" y="0" width="118" height="84" rx="7" fill="url(#panelGrad)" stroke="#4CC38A" stroke-opacity=".45" />
+                <rect x="260" y="0" width="118" height="84" rx="7" fill="url(#panelGrad)" stroke="#4CC38A" stroke-opacity=".45" />
+                <rect x="0" y="96" width="118" height="84" rx="7" fill="url(#panelGrad)" stroke="#4CC38A" stroke-opacity=".45" />
+                <rect x="130" y="96" width="118" height="84" rx="7" fill="url(#panelGrad)" stroke="#4CC38A" stroke-opacity=".45" />
+                <rect x="260" y="96" width="118" height="84" rx="7" fill="url(#panelGrad)" stroke="#4CC38A" stroke-opacity=".45" />
+                <g stroke="#BFEBD4" stroke-opacity=".22">
+                  <path d="M29 0v84M59 0v84M88 0v84M130 0v84M159 0v84M189 0v84M218 0v84M260 0v84M289 0v84M319 0v84M348 0v84" />
+                  <path d="M0 28h378M0 56h378M0 124h378M0 152h378" />
+                </g>
+                <rect x="0" y="0" width="378" height="180" fill="url(#shine)" class="panel-shine" />
+                <path d="M20 180v26M358 180v26M20 206h338" stroke="#5F8A73" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <path d="M120 442c70 26 210 26 292-6" fill="none" stroke="#F5A623" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9" opacity=".8" />
+              <g transform="translate(408 396)">
+                <circle r="30" fill="#0E2419" stroke="#F5A623" stroke-opacity=".55" />
+                <path d="M3-16-12 4h9l-4 14L9-6H0l3-10Z" fill="#F5A623" />
+              </g>
+              <g fill="#F5A623">
+                <circle cx="86" cy="72" r="2.5" opacity=".8" />
+                <circle cx="112" cy="130" r="1.8" opacity=".5" />
+                <circle cx="500" cy="250" r="2" opacity=".6" />
+                <circle cx="470" cy="320" r="1.6" opacity=".45" />
+              </g>
+            </svg>
+            {{/unless}}
+
+            {{#each badges}}
+            <div class="art-badge badge-{{this.badgeClass}}">
+              <span class="badge-ico badge-ico-{{this.iconClass}}">{{{this.iconSvg}}}</span>
+              <span data-en="{{this.label.en}}">{{this.label.ar}}</span>
+            </div>
+            {{/each}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {{#each marquee}}
+        <ul>
+          {{#each marquee}}
+          <li data-en="{{this.label.en}}">{{this.label.ar}}</li>
+          {{/each}}
+        </ul>
+        {{/each}}
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="{{servicesIntro.eyebrow.en}}">{{servicesIntro.eyebrow.ar}}</p>
+          <h2 data-en="{{servicesIntro.title.en}}">{{servicesIntro.title.ar}}</h2>
+          <p data-en="{{servicesIntro.text.en}}">{{servicesIntro.text.ar}}</p>
+        </div>
+
+        <div class="cards">
+          {{#each services}}
+          <article class="card reveal">
+            <span class="card-ico card-ico-{{this.colorClass}}">{{{this.iconSvg}}}</span>
+            <h3 data-en="{{this.title.en}}">{{this.title.ar}}</h3>
+            <p data-en="{{this.text.en}}">{{this.text.ar}}</p>
+            <ul class="tags">
+              {{#each this.tags}}
+              <li data-en="{{this.label.en}}">{{this.label.ar}}</li>
+              {{/each}}
+            </ul>
+          </article>
+          {{/each}}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section section-dark" id="projects">
+      <div class="container">
+        <div class="projects-grid">
+          <div class="projects-copy reveal">
+            <p class="eyebrow eyebrow-light" data-en="{{projectsIntro.eyebrow.en}}">{{projectsIntro.eyebrow.ar}}</p>
+            <h2 data-en="{{projectsIntro.title.en}}">{{projectsIntro.title.ar}}</h2>
+            <p data-en="{{projectsIntro.text.en}}">{{projectsIntro.text.ar}}</p>
+            <a class="btn btn-amber" href="{{waUrl}}" data-wa-link>
+              <span data-en="{{projectsIntro.cta.en}}">{{projectsIntro.cta.ar}}</span>
+              {{{icons.arrow}}}
+            </a>
+          </div>
+
+          <div class="project-cards">
+            {{#each projects}}
+            <article class="project-card reveal">
+              <span class="project-num">{{this.num}}</span>
+              <h3 data-en="{{this.title.en}}">{{this.title.ar}}</h3>
+              <p data-en="{{this.text.en}}">{{this.text.ar}}</p>
+            </article>
+            {{/each}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section" id="why">
+      <div class="container why-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-en="{{whyIntro.eyebrow.en}}">{{whyIntro.eyebrow.ar}}</p>
+          <h2 data-en="{{whyIntro.title.en}}">{{whyIntro.title.ar}}</h2>
+          <ol class="why-list">
+            {{#each why}}
+            <li>
+              <span class="why-num">{{this.num}}</span>
+              <div>
+                <h3 data-en="{{this.title.en}}">{{this.title.ar}}</h3>
+                <p data-en="{{this.text.en}}">{{this.text.ar}}</p>
+              </div>
+            </li>
+            {{/each}}
+          </ol>
+        </div>
+
+        <aside class="trust-card reveal">
+          <div class="trust-card-top">
+            <img src="{{brand.logo}}" alt="{{brand.name}}" width="150" height="70" />
+            <div>
+              <p class="trust-kicker" data-en="{{trust.kicker.en}}">{{trust.kicker.ar}}</p>
+              <p class="trust-brand">{{trust.brand}}</p>
+            </div>
+          </div>
+          <p data-en="{{trust.text.en}}">{{trust.text.ar}}</p>
+          <ul class="check-list">
+            {{#each trust.points}}
+            <li data-en="{{this.label.en}}">{{this.label.ar}}</li>
+            {{/each}}
+          </ul>
+          <a class="btn btn-primary btn-block" href="#contact"><span data-en="{{trust.cta.en}}">{{trust.cta.ar}}</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section-soft" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="{{stepsIntro.eyebrow.en}}">{{stepsIntro.eyebrow.ar}}</p>
+          <h2 data-en="{{stepsIntro.title.en}}">{{stepsIntro.title.ar}}</h2>
+        </div>
+        <ol class="steps">
+          {{#each steps}}
+          <li class="reveal">
+            <span class="step-num">{{this.num}}</span>
+            <h3 data-en="{{this.title.en}}">{{this.title.ar}}</h3>
+            <p data-en="{{this.text.en}}">{{this.text.ar}}</p>
+          </li>
+          {{/each}}
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="{{contactIntro.eyebrow.en}}">{{contactIntro.eyebrow.ar}}</p>
+          <h2 data-en="{{contactIntro.title.en}}">{{contactIntro.title.ar}}</h2>
+          <p data-en="{{contactIntro.text.en}}">{{contactIntro.text.ar}}</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <ul class="contact-list">
+              <li>
+                <span class="contact-ico contact-ico-wa">{{{icons.whatsapp}}}</span>
+                <div>
+                  <span class="contact-label" data-en="{{contactLabels.phone.en}}">{{contactLabels.phone.ar}}</span>
+                  <a href="tel:{{telHref}}" dir="ltr">{{contact.phoneIntl}}</a>
+                </div>
+              </li>
+              <li>
+                <span class="contact-ico contact-ico-amber">{{{icons.mail}}}</span>
+                <div>
+                  <span class="contact-label" data-en="{{contactLabels.email.en}}">{{contactLabels.email.ar}}</span>
+                  <a href="mailto:{{contact.email}}">{{contact.email}}</a>
+                </div>
+              </li>
+              <li>
+                <span class="contact-ico contact-ico-green">{{{icons.pin}}}</span>
+                <div>
+                  <span class="contact-label" data-en="{{contactLabels.address.en}}">{{contactLabels.address.ar}}</span>
+                  <p data-en="{{contact.address.en}}">{{contact.address.ar}}</p>
+                </div>
+              </li>
+              <li>
+                <span class="contact-ico contact-ico-blue">{{{icons.clock}}}</span>
+                <div>
+                  <span class="contact-label" data-en="{{contactLabels.hours.en}}">{{contactLabels.hours.ar}}</span>
+                  <p data-en="{{contact.hours.en}}">{{contact.hours.ar}}</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="contact-actions">
+              <a class="btn btn-wa" href="{{waUrl}}" data-wa-link><span data-en="{{contactLabels.whatsappButton.en}}">{{contactLabels.whatsappButton.ar}}</span></a>
+              <a class="btn btn-ghost" href="tel:{{telHref}}"><span data-en="{{contactLabels.callButton.en}}">{{contactLabels.callButton.ar}}</span></a>
+            </div>
+          </div>
+
+          <div class="map-wrap reveal">
+            <iframe
+              title="{{contactLabels.mapTitle}}"
+              src="{{mapEmbedUrl}}"
+              loading="eager"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+            <a class="map-link" href="{{mapSearchUrl}}" target="_blank" rel="noopener">
+              <span data-en="{{contactLabels.mapLink.en}}">{{contactLabels.mapLink.ar}}</span>
+              {{{icons.arrow}}}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#top">
+          <img src="{{brand.logo}}" alt="{{brand.name}} logo" width="150" height="70" />
+          <span class="brand-text">
+            <strong>{{brand.name}}</strong>
+            <small data-en="{{brand.tagline.en}}">{{brand.tagline.ar}}</small>
+          </span>
+        </a>
+        <p data-en="{{footer.intro.en}}">{{footer.intro.ar}}</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h4 data-en="{{footer.quickLinks.en}}">{{footer.quickLinks.ar}}</h4>
+        {{#each nav}}
+        <a href="{{this.href}}" data-en="{{this.label.en}}">{{this.label.ar}}</a>
+        {{/each}}
+      </nav>
+
+      <div class="footer-col">
+        <h4 data-en="{{footer.contactTitle.en}}">{{footer.contactTitle.ar}}</h4>
+        <a href="tel:{{telHref}}" dir="ltr">{{contact.phoneIntl}}</a>
+        <a href="mailto:{{contact.email}}">{{contact.email}}</a>
+        <p data-en="{{contact.addressShort.en}}">{{contact.addressShort.ar}}</p>
+        <a href="{{meta.canonical}}">{{siteDomain}}</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-en="{{footer.follow.en}}">{{footer.follow.ar}}</h4>
+        <div class="socials">
+          <a href="{{contact.facebook}}" target="_blank" rel="noopener" aria-label="Facebook">{{{icons.facebook}}}</a>
+          <a href="{{contact.instagram}}" target="_blank" rel="noopener" aria-label="Instagram">{{{icons.instagram}}}</a>
+          <a href="{{waUrl}}" target="_blank" rel="noopener" aria-label="WhatsApp" data-wa-link>{{{icons.whatsapp}}}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© {{year}} {{brand.name}} · {{siteDomain}} — <span data-en="{{footer.copyright.en}}">{{footer.copyright.ar}}</span></p>
+      <p class="footer-note" data-en="{{footer.note.en}}">{{footer.note.ar}}</p>
+    </div>
+  </footer>
+
+  <a class="float-wa" href="{{waUrl}}" aria-label="Chat on WhatsApp" data-wa-link>{{{icons.whatsapp}}}</a>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
